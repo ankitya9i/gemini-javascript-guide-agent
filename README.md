@@ -7,13 +7,14 @@ A small Python command-line agent that answers questions using the JavaScript as
 - Reads the guide when the program starts.
 - Splits the guide into sections and selects up to three that match your question.
 - Sends only those sections to Gemini and shows their headings as sources.
+- Remembers the last three successful question-and-answer turns during the current run.
 - Tells you when the guide does not contain the answer.
 
-Each question is handled on its own; this starter version does not keep chat history.
+The recent conversation helps the agent understand follow-up questions. Type `/clear` to reset memory. Memory is kept only while the program is running and is sent to Gemini as context with each question.
 
 ## How section search works
 
-The agent compares words in your question with each section's heading and text. A matching heading counts more than a word found only in the section text. The best matches are sent to Gemini, and the selected headings are printed under `Sources:`.
+The agent compares words in your question with each section's heading and text. It also uses your two most recent questions to find sections for follow-ups such as `What happens if one of them fails?`. Words in the current question count more than words from earlier questions, and a matching heading counts more than a word found only in section text. The best matches are sent to Gemini, and the selected headings are printed under `Sources:`.
 
 This simple keyword search does not understand every synonym. If it misses a relevant section, try using a term from the guide, such as `Promise`, `await`, `fetch`, or `Promise.all`.
 
@@ -54,7 +55,7 @@ The app uses Google's `google-genai` Python SDK and the Gemini Interactions API.
    .\.venv\Scripts\python.exe app.py
    ```
 
-8. Ask a question, such as `Why should I check response.ok after fetch()?`. The answer includes a `Sources:` line. Type `exit` to quit.
+8. Ask a question, such as `What does Promise.all do?`, then follow up with `What happens if one of them fails?`. The answer includes a `Sources:` line. Type `/clear` to reset memory or `exit` to quit.
 
 If `python` is not recognized in step 3, install Python and reopen VS Code. In VS Code, use **Ctrl+Shift+P → Python: Select Interpreter** and choose the interpreter inside `.venv`.
 
