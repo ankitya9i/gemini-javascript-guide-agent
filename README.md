@@ -1,0 +1,71 @@
+# JavaScript Guide Q&A Agent
+
+A small Python command-line agent that answers questions using the JavaScript async programming guide in `data/`.
+
+## What it does
+
+- Reads the guide when the program starts.
+- Sends your question and the guide to the Gemini API.
+- Asks Gemini for a concise answer with supporting section headings.
+- Tells you when the guide does not contain the answer.
+
+Each question is handled on its own; this starter version does not keep chat history.
+
+## What you need
+
+- Python 3.10 or later
+- Visual Studio Code with the Microsoft Python extension
+- A Gemini API key from Google AI Studio
+
+The app uses Google's `google-genai` Python SDK and the Gemini Interactions API. It reads `GEMINI_API_KEY` from your local `.env` file.
+
+## Set up in VS Code on Windows
+
+1. Open this project folder in VS Code.
+2. Open **Terminal → New Terminal**.
+3. Create a project environment:
+
+   ```powershell
+   python -m venv .venv
+   ```
+
+4. Install the needed packages:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+5. Copy `.env.example` to a new file named `.env` if you have not done so already:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+6. Open `.env`. Set `GEMINI_API_KEY` to your key from Google AI Studio. Keep `.env` private; it is listed in `.gitignore`. If you previously entered the key under `OPENAI_API_KEY`, change that variable name to `GEMINI_API_KEY`.
+7. Start the agent by pressing **F5** and choosing **Run JavaScript Guide Agent**, or run:
+
+   ```powershell
+   .\.venv\Scripts\python.exe app.py
+   ```
+
+8. Ask a question, such as `Why should I check response.ok after fetch()?`. Type `exit` to quit.
+
+If `python` is not recognized in step 3, install Python and reopen VS Code. In VS Code, use **Ctrl+Shift+P → Python: Select Interpreter** and choose the interpreter inside `.venv`.
+
+## Choose a model
+
+The default model is `gemini-4-hydrogen`. If that model is not available for your key, set `GEMINI_MODEL` in `.env` to a model ID available in Google AI Studio.
+
+## Project files
+
+- `app.py` — the command-line program
+- `data/javascript_async_programming_guide.md` — the agent's knowledge source
+- `.env.example` — configuration template; copy it to `.env`
+- `requirements.txt` — Python packages to install
+- `.gitignore` — excludes the local environment and `.env` from Git
+
+## Use VS Code's Run and Debug button
+
+The project includes a VS Code configuration. After installing the Microsoft Python extension, open **Run and Debug** from the left sidebar and choose **Run JavaScript Guide Agent**, or press **F5**.
+
+Official setup reference: [Gemini API getting started](https://ai.google.dev/gemini-api/docs/get-started).
