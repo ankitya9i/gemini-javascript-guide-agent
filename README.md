@@ -5,11 +5,17 @@ A small Python command-line agent that answers questions using the JavaScript as
 ## What it does
 
 - Reads the guide when the program starts.
-- Sends your question and the guide to the Gemini API.
-- Asks Gemini for a concise answer with supporting section headings.
+- Splits the guide into sections and selects up to three that match your question.
+- Sends only those sections to Gemini and shows their headings as sources.
 - Tells you when the guide does not contain the answer.
 
 Each question is handled on its own; this starter version does not keep chat history.
+
+## How section search works
+
+The agent compares words in your question with each section's heading and text. A matching heading counts more than a word found only in the section text. The best matches are sent to Gemini, and the selected headings are printed under `Sources:`.
+
+This simple keyword search does not understand every synonym. If it misses a relevant section, try using a term from the guide, such as `Promise`, `await`, `fetch`, or `Promise.all`.
 
 ## What you need
 
@@ -48,7 +54,7 @@ The app uses Google's `google-genai` Python SDK and the Gemini Interactions API.
    .\.venv\Scripts\python.exe app.py
    ```
 
-8. Ask a question, such as `Why should I check response.ok after fetch()?`. Type `exit` to quit.
+8. Ask a question, such as `Why should I check response.ok after fetch()?`. The answer includes a `Sources:` line. Type `exit` to quit.
 
 If `python` is not recognized in step 3, install Python and reopen VS Code. In VS Code, use **Ctrl+Shift+P → Python: Select Interpreter** and choose the interpreter inside `.venv`.
 
