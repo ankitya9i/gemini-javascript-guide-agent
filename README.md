@@ -1,6 +1,6 @@
 # JavaScript Guide Q&A Agent
 
-A small Python command-line agent that answers questions using the JavaScript async programming guide in `data/`.
+A Python tutor that answers questions using the JavaScript async programming guide in `data/`. Use it from the command line or in a local Streamlit browser interface.
 
 ## What it does
 
@@ -10,6 +10,7 @@ A small Python command-line agent that answers questions using the JavaScript as
 - Remembers the last three successful question-and-answer turns during the current run.
 - Offers Quiz Mode to practice the guide and get feedback on answers.
 - Saves quiz results locally and recommends topics for practice.
+- Includes a browser interface for Q&A, quizzes, practice, and progress.
 - Tells you when the guide does not contain the answer.
 
 The recent conversation helps the agent understand follow-up questions. Type `/clear` to reset memory. Memory is kept only while the program is running and is sent to Gemini as context with each question.
@@ -33,6 +34,18 @@ Each evaluated answer is recorded in `data/quiz_progress.json` with its topic, q
 Type `/progress` to see counts, accuracy, and results by topic. Accuracy counts only fully correct answers. Type `/practice` to quiz yourself on sections with a previous partly correct or incorrect answer, starting with the lowest accuracy. Practice results also count toward progress. If you have no results yet, start with `/quiz`.
 
 To reset progress, delete `data/quiz_progress.json` while the app is closed.
+
+## Run in your browser
+
+After installing the requirements and setting `GEMINI_API_KEY` in `.env`, run the following in the VS Code terminal from the project folder.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run web_app.py
+```
+
+Open the local URL printed in the terminal. Use the sidebar to switch between Q&A, Quiz, Practice, and Progress. Generate a question and submit your answer to see feedback and save the result. The browser and CLI share the same local progress file. Chat history lasts for the browser session.
+
+Press Ctrl+C in the terminal to stop the server. The interface is intended for local use. Running it on a shared server would also share the configured Gemini key and progress file.
 
 ## What you need
 
@@ -82,6 +95,7 @@ The default model is `gemini-4-hydrogen`. If that model is not available for you
 ## Project files
 
 - `app.py` — the command-line program
+- `web_app.py` — the Streamlit browser interface
 - `data/javascript_async_programming_guide.md` — the agent's knowledge source
 - `.env.example` — configuration template; copy it to `.env`
 - `requirements.txt` — Python packages to install
