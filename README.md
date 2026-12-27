@@ -8,6 +8,7 @@ A small Python command-line agent that answers questions using the JavaScript as
 - Splits the guide into sections and selects up to three that match your question.
 - Sends only those sections to Gemini and shows their headings as sources.
 - Remembers the last three successful question-and-answer turns during the current run.
+- Offers Quiz Mode to practice the guide and get feedback on answers.
 - Tells you when the guide does not contain the answer.
 
 The recent conversation helps the agent understand follow-up questions. Type `/clear` to reset memory. Memory is kept only while the program is running and is sent to Gemini as context with each question.
@@ -17,6 +18,12 @@ The recent conversation helps the agent understand follow-up questions. Type `/c
 The agent compares words in your question with each section's heading and text. It also uses your two most recent questions to find sections for follow-ups such as `What happens if one of them fails?`. Words in the current question count more than words from earlier questions, and a matching heading counts more than a word found only in section text. The best matches are sent to Gemini, and the selected headings are printed under `Sources:`.
 
 This simple keyword search does not understand every synonym. If it misses a relevant section, try using a term from the guide, such as `Promise`, `await`, `fetch`, or `Promise.all`.
+
+## Quiz Mode
+
+Type `/quiz` in the Q&A prompt. The agent selects a guide section and asks Gemini to write a question and a reference answer. After you answer, Gemini compares your response with the guide and gives feedback. The program then shows the reference answer and source heading.
+
+Use `/skip` to get another question or `/exitquiz` to return to Q&A. Sections are shuffled and used once per round. Quiz answers are kept separate from Q&A memory. Generating and evaluating a question each makes a Gemini request.
 
 ## What you need
 
