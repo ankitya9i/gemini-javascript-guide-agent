@@ -9,6 +9,7 @@ A small Python command-line agent that answers questions using the JavaScript as
 - Sends only those sections to Gemini and shows their headings as sources.
 - Remembers the last three successful question-and-answer turns during the current run.
 - Offers Quiz Mode to practice the guide and get feedback on answers.
+- Saves quiz results locally and recommends topics for practice.
 - Tells you when the guide does not contain the answer.
 
 The recent conversation helps the agent understand follow-up questions. Type `/clear` to reset memory. Memory is kept only while the program is running and is sent to Gemini as context with each question.
@@ -24,6 +25,14 @@ This simple keyword search does not understand every synonym. If it misses a rel
 Type `/quiz` in the Q&A prompt. The agent selects a guide section and asks Gemini to write a question and a reference answer. After you answer, Gemini compares your response with the guide and gives feedback. The program then shows the reference answer and source heading.
 
 Use `/skip` to get another question or `/exitquiz` to return to Q&A. Sections are shuffled and used once per round. Quiz answers are kept separate from Q&A memory. Generating and evaluating a question each makes a Gemini request.
+
+## Learning progress
+
+Each evaluated answer is recorded in `data/quiz_progress.json` with its topic, question, result, and local date. The file stays on your computer and is excluded from Git. Your answer text is not saved in this file.
+
+Type `/progress` to see counts, accuracy, and results by topic. Accuracy counts only fully correct answers. Type `/practice` to quiz yourself on sections with a previous partly correct or incorrect answer, starting with the lowest accuracy. Practice results also count toward progress. If you have no results yet, start with `/quiz`.
+
+To reset progress, delete `data/quiz_progress.json` while the app is closed.
 
 ## What you need
 

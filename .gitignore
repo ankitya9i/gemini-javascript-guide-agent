@@ -4,3 +4,5 @@ __pycache__/
 .env
 outputs/
 work/
+data/quiz_progress.json
+data/quiz_progress.tmp
